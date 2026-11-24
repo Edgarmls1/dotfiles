@@ -2,12 +2,14 @@
 
 WALL_CONF="$HOME/.config/hypr/hyprpaper.conf"
 WALL_DIR="$HOME/dotfiles/wallpapers"
+DEV_DIR="$HOME/dev"
+TERMINAL="${TERMINAL:-wezterm}"
 
 case $1 in
     app)  icon=$'\uf04b' ;;
     sys)  icon=$'\uf011' ;;
     wall) icon=$'\uf03e' ;;
-    proc) icon="💀"      ;;
+    dev)  icon=$'\uf121' ;;
 esac
 
 BEMENU_OPTS=(-i -c -l 5 -W 0.2 -p "$icon" -H 23
@@ -52,15 +54,9 @@ case $1 in
             setsid hyprpaper >/dev/null 2>&1 &
         fi
         ;;
-    proc)
-        n=$(nproc)
-        sel=$(LC_ALL=C top -bn2 -d 0.5 -w 512 | awk -v n="$n" '
-            /^top -/ {iter++}
-            iter==2 && $1 ~ /^[0-9]+$/ && $12 != "top" {c[$12] += $9 / n}
-            END {for (k in c) printf "%5.1f%%  %s\n", c[k], k}' \
-            | sort -rn | head -n 10 | menu)
-        [ -z "$sel" ] && exit 1
-        name=$(awk '{print $2}' <<< "$sel")
-        pkill -x "$name"
-        ;;
+    dev)
+       sel=$(find "$DEV_DIR" -mindepth 2 -maxdepth 2 -type d ! -name '.*' -printf '%P\n' | sort | menu)
+       [ -z "$sel" ] && exit 1
+        setsid "$TERMINAL" start --cwd "$DEV_DIR/$sel" >/dev/null 2>&1 & 
+       ;; 
 esac

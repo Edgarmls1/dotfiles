@@ -4,11 +4,11 @@ if [ music=$(pgrep -f ~/dotfiles/scripts/music-monitor.sh) ]; then
     kill $music
 fi
 
-killall qs
+killall waybar
 killall hyprpaper
 killall dunst
 
-qs &
+waybar &
 hyprpaper &
 dunst &
 ~/dotfiles/scripts/music-monitor.sh &

@@ -12,8 +12,8 @@ keymap("n", "N",     "Nzzzv")
 keymap("n", "<C-up>", "<C-u>zz")
 keymap("n", "<C-down>", "<C-d>zz")
 
-keymap("v", "<S-up>",   ":m '<-2<CR>gv=gv")
-keymap("v", "<S-down>", ":m '>+1<CR>gv=gv")
+keymap("v", "<S-k>", ":m '<-2<CR>gv=gv")
+keymap("v", "<S-j>", ":m '>+1<CR>gv=gv")
 
 keymap("v", "<", "<gv")
 keymap("v", ">", ">gv")

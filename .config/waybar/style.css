@@ -1,0 +1,66 @@
+* {
+    font-family: "Hack Nerd Font";
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    background-image: none;
+    transition: none;
+}
+
+window#waybar {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* workspaces */
+#workspaces button {
+    padding: 0 6px;
+    background: transparent;
+    color: #ffffff;
+}
+
+#workspaces button.active,
+#workspaces button.visible,
+#workspaces button.empty {
+    background: #ffffff;
+    color: #000000;
+}
+
+#workspaces button.empty {
+    opacity: 0.5;
+}
+
+#workspaces button:hover {
+    background: inherit;
+    color: inherit;
+}
+
+/* módulos de texto */
+#custom-net,
+#custom-bt,
+#custom-res,
+#custom-toggle,
+#pulseaudio,
+#clock {
+    padding: 0 2px;
+    color: #ffffff;
+    background: transparent;
+}
+
+/* calendário (tooltip do relógio) */
+tooltip {
+    background: #000000;
+    border: 2px solid #ffffff;
+}
+
+tooltip label {
+    color: #ffffff;
+    font-size: 13px;
+    padding: 6px;
+}

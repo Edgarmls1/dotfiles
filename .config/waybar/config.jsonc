@@ -1,0 +1,107 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 24,
+    "spacing": 0,
+    "reload_style_on_change": true,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": [],
+    "modules-right": [
+        "group/utils",
+        "pulseaudio",
+        "clock"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "all-outputs": false,
+        "sort-by": "number",
+        "on-click": "activate",
+        "format-icons": {
+            "1": "一", "2": "二", "3": "三", "4": "四", "5": "五",
+            "6": "六", "7": "七", "8": "八", "9": "九", "10": "十",
+            "11": "一", "12": "二", "13": "三", "14": "四", "15": "五",
+            "16": "六", "17": "七", "18": "八", "19": "九", "20": "十"
+        }
+    },
+
+    "group/utils": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 50,
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/expand",
+            "custom/net",
+            "custom/bt",
+            "custom/res"
+        ]
+    },
+
+    "custom/net": {
+        "exec": "bash ~/dotfiles/scripts/bar.sh net",
+        "interval": 3,
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "wezterm start -- gazelle"
+    },
+
+    "custom/bt": {
+        "exec": "bash ~/dotfiles/scripts/bar.sh bt",
+        "interval": 3,
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "wezterm start -- bluetui"
+    },
+
+    "custom/res": {
+        "exec": "bash ~/dotfiles/scripts/bar.sh res",
+        "interval": 1,
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "bash ~/dotfiles/scripts/bar.sh resmode",
+        "on-click-right": "wezterm start -- btop"
+    },
+
+    "custom/expand": {
+        "exec": "bash ~/dotfiles/scripts/bar.sh toggle-label",
+        "interval": "once",
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "bash ~/dotfiles/scripts/bar.sh toggle"
+    },
+
+    "pulseaudio": {
+        "format": "[VOL {volume}%]",
+        "format-muted": "[MUTED]",
+        "format-bluetooth": "[VOL {volume}%]",
+        "format-bluetooth-muted": "[MUTED]",
+        "scroll-step": 5,
+        "max-volume": 100,
+        "tooltip": false,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "clock": {
+        "format": "[{:%H:%M}]",
+        "format-alt": "[{:%d|%m|%y}]",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffffff'><b>{}</b></span>",
+                "weekdays": "<span color='#999999'><b>{}</b></span>",
+                "days": "<span color='#ffffff'>{}</span>",
+                "today": "<span color='#000000' bgcolor='#ffffff'><b> {} </b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    }
+}

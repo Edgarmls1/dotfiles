@@ -23,7 +23,7 @@ hl.bind(super .. " + SHIFT + E", exec(guiFileMgr))
 hl.bind(super .. " + SPACE",     exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh app"))
 hl.bind(super .. " + Escape",    exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh sys"))
 hl.bind(super .. " + W",         exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh wall"))
-hl.bind(super .. " + P",         exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh proc"))
+hl.bind(super .. " + P",         exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh dev"))
 
 hl.bind(super .. " + SHIFT + PERIOD", exec(os.getenv("HOME") .. "/dotfiles/scripts/music-monitor.sh next"))
 hl.bind(super .. " + SHIFT + COMMA",  exec(os.getenv("HOME") .. "/dotfiles/scripts/music-monitor.sh prev"))
@@ -33,7 +33,6 @@ hl.bind(super .. " + SHIFT + R",   exec(os.getenv("HOME") .. "/dotfiles/scripts/
 hl.bind(super .. " + SHIFT + M",   exec(os.getenv("HOME") .. "/dotfiles/scripts/monitors.sh disable"))
 hl.bind(super .. " + M",           exec(os.getenv("HOME") .. "/dotfiles/scripts/monitors.sh enable"))
 
-hl.bind(super .. " + SHIFT + X", exec(os.getenv("HOME") .. "/dotfiles/scripts/focus.sh"))
 hl.bind(super .. " + SHIFT + S", exec("killall hyprsunset || hyprsunset"))
 hl.bind(super .. " + SHIFT + L", exec("hyprlock"))
 
