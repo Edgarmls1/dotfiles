@@ -15,11 +15,11 @@ services = ["ly@tty2"]
 
 [core."launcher & ui"]
 default = true
-packages = ["bemenu", "bemenu-wayland", "j4-dmenu-desktop", "dunst", "quickshell"]
+packages = ["bemenu", "bemenu-wayland", "j4-dmenu-desktop", "dunst", "waybar"]
 
 [core."shell & terminal"]
 default = true
-packages = ["zsh", "kitty", "tmux", "zellij", "cmatrix", "pokeget"]
+packages = ["zsh", "wezterm", "tmux", "zellij", "cmatrix", "pokeget"]
 actions = ["chsh_zsh"]
 
 [core."dev tools"]
@@ -86,7 +86,7 @@ packages = ["helium-browser-bin"]
 
 [apps."file manager"]
 default = true
-packages = ["nautius", "yazi"]
+packages = ["nautilus", "yazi"]
 
 [apps."media"]
 default = true
