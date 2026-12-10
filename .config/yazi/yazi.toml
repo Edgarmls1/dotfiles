@@ -42,7 +42,7 @@ extract_rar = [
 	{ run = 'unrar x %s' }
 ]
 play = [
-	{ run = 'mpv %s', orphan = true }
+	{ run = 'vlc %s', orphan = true }
 ]
 pdf = [
 	{ run = 'zathura --fork %s', orphan = true }

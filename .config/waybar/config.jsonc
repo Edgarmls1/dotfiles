@@ -34,10 +34,21 @@
         },
         "modules": [
             "custom/expand",
+            "custom/bracl",
+            "tray",
+            "custom/bracr",
             "custom/net",
             "custom/bt",
             "custom/res"
         ]
+    },
+
+    "custom/bracl": {
+        "format": "["
+    },
+
+    "custom/bracr": {
+        "format": "]"
     },
 
     "custom/net": {
@@ -45,7 +56,7 @@
         "interval": 3,
         "signal": 8,
         "tooltip": false,
-        "on-click": "wezterm start -- gazelle"
+        "on-click": "kitty gazelle"
     },
 
     "custom/bt": {
@@ -53,7 +64,7 @@
         "interval": 3,
         "signal": 8,
         "tooltip": false,
-        "on-click": "wezterm start -- bluetui"
+        "on-click": "kitty bluetui"
     },
 
     "custom/res": {
@@ -62,7 +73,7 @@
         "signal": 8,
         "tooltip": false,
         "on-click": "bash ~/dotfiles/scripts/bar.sh resmode",
-        "on-click-right": "wezterm start -- btop"
+        "on-click-right": "kitty btop"
     },
 
     "custom/expand": {

@@ -35,7 +35,7 @@ case "$1" in
         expanded || exit 0
         bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' || exit 0
         n=$(bluetoothctl devices Connected 2>/dev/null | grep -c '^Device')
-        if [ "$n" -gt 0 ]; then echo "[$n]"; else echo "[]"; fi
+        if [ "$n" -gt 0 ]; then echo "[$n]"; else echo "[]"; fi
         ;;
 
     resmode)

@@ -19,7 +19,7 @@ packages = ["bemenu", "bemenu-wayland", "j4-dmenu-desktop", "dunst", "quickshell
 
 [core."shell & terminal"]
 default = true
-packages = ["zsh", "wezterm", "zellij", "cmatrix", "pokeget"]
+packages = ["zsh", "kitty", "tmux", "zellij", "cmatrix", "pokeget"]
 actions = ["chsh_zsh"]
 
 [core."dev tools"]
@@ -86,11 +86,11 @@ packages = ["helium-browser-bin"]
 
 [apps."file manager"]
 default = true
-packages = ["nautilus", "yazi"]
+packages = ["nautius", "yazi"]
 
 [apps."media"]
 default = true
-packages = ["mpc", "mpd", "mpv", "mpvpaper", "cava", "pavucontrol", "qimgv", "spotify", "spicetify-cli"]
+packages = ["mpc", "mpd", "vlc", "mpvpaper", "cava", "pavucontrol", "qimgv", "spotify", "spicetify-cli"]
 
 [apps."documents"]
 default = true

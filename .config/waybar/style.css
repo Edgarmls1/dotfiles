@@ -64,3 +64,18 @@ tooltip label {
     font-size: 13px;
     padding: 6px;
 }
+
+#tray menu {
+  background-color: #000000;
+  border: 2px solid #e0d0d1;
+  border-radius: 0px;
+}
+
+#tray menu menuitem {
+  color: #e0d0d1; 
+}
+
+#tray menu menuitem:hover {
+  color: #e0d0d1; 
+  background-color:#2d2e2f; 
+}

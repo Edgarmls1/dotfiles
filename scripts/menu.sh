@@ -1,9 +1,10 @@
 #!/bin/bash
 
+DEV_DIR="$HOME/dev"
+STATE="$HOME/.cache/video_wall"
+TERMINAL="${TERMINAL:-wezterm}"
 WALL_CONF="$HOME/.config/hypr/hyprpaper.conf"
 WALL_DIR="$HOME/dotfiles/wallpapers"
-DEV_DIR="$HOME/dev"
-TERMINAL="${TERMINAL:-wezterm}"
 
 case $1 in
     app)  icon=$'\uf04b' ;;
@@ -44,11 +45,13 @@ case $1 in
         [ -z "$paper" ] && exit 1
         pkill mpvpaper
         if [[ $paper == *.mp4 ]]; then
+            echo "$WALL_DIR/$paper" > "$STATE"
             sed -i -E "s|wallpapers/.*|wallpapers/blank.png|g" "$WALL_CONF"
             pkill hyprpaper
             setsid hyprpaper >/dev/null 2>&1 &
             setsid mpvpaper -o "no-audio loop" ALL "$WALL_DIR/$paper" >/dev/null 2>&1 &
         else
+            rm -f "$STATE"
             sed -i -E "s|wallpapers/.*|wallpapers/$paper|g" "$WALL_CONF"
             pkill hyprpaper
             setsid hyprpaper >/dev/null 2>&1 &
@@ -57,6 +60,6 @@ case $1 in
     dev)
        sel=$(find "$DEV_DIR" -mindepth 2 -maxdepth 2 -type d ! -name '.*' -printf '%P\n' | sort | menu)
        [ -z "$sel" ] && exit 1
-        setsid "$TERMINAL" start --cwd "$DEV_DIR/$sel" >/dev/null 2>&1 & 
+       setsid "$TERMINAL" start --cwd "$DEV_DIR/$sel" >/dev/null 2>&1 & 
        ;; 
 esac
