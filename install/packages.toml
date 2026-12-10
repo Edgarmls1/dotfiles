@@ -54,10 +54,6 @@ user_groups = ["libvirt", "kvm"]
 packages = ["lxappearance", "gnome-tweaks", "papirus-icon-theme", "papirus-folders-git"]
 actions = ["orchis_theme"]
 
-# ---------------- dark mode ----------------
-["dark mode"."hyprland portal"]
-actions = ["dark_mode"]
-
 # ---------------- python ----------------
 ["python environment"."venv ~/pyenv"]
 packages = ["python"]

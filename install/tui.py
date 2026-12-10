@@ -51,16 +51,6 @@ def orchis_theme():
         run(["./install.sh"], cwd=f"{tmp}/Orchis-theme")
     run(["papirus-folders", "-C", "yaru", "--theme", "Papirus-Dark"], check=False)
 
-
-def dark_mode():
-    path = Path.home() / ".config/xdg-desktop-portal/hyprland-portals.conf"
-    print(f"escrevendo {path}")
-    if DRY:
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("[preferred]\ndefault=hyprland;gtk\n")
-
-
 def pyenv():
     venv = Path.home() / "pyenv"
     if not venv.is_dir():
@@ -92,7 +82,7 @@ def hypr_plugin():
     run(["git", "clone", "https://github.com/zjeffer/split-monitor-workspaces", "./.config/hypr/hypr/plugins/split-monitor-worspaces"], cwd=DOTFILES_DIR)
 
 ACTIONS = {f.__name__: f for f in (
-    chsh_zsh, stow_dotfiles, orchis_theme, dark_mode, pyenv, swap, minecraft, hypr_plugin
+    chsh_zsh, stow_dotfiles, orchis_theme, pyenv, swap, minecraft, hypr_plugin
 )}
 
 
