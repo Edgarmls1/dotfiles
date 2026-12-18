@@ -120,7 +120,7 @@ zed="zeditor" \
 hist="history -100 | grep --color=auto" \
 grep="grep --color=auto" \
 cat="bat -l conf -p" \
-du="du -sh" \
+check-size='sudo du -Shx . 2>/dev/null | sort -rh | head -n 5 | bat -l conf -pp' \
 free="free -h | bat -l conf -p" \
 update="~/dotfiles/scripts/update.sh" \
 check-updates="~/dotfiles/scripts/update.sh -c" \
@@ -148,3 +148,4 @@ PS1=$'\n%F{$PROMPT_COLOR}%~%f%F{blue}$CMD_DURATION%f\n%F{$PROMPT_COLOR}${SUDO}$U
 ~/dotfiles/scripts/phrase.sh
 echo ""
 ~/dotfiles/scripts/pokemon.sh
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

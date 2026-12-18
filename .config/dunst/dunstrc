@@ -32,14 +32,14 @@
     # notification_limit).
     indicate_hidden = yes
 
-    transparency = 0.8
+    transparency = 0.7
 
     separator_height = 2
     padding = 6
     horizontal_padding = 6
     text_icon_padding = 6
 
-    frame_width = 2
+    frame_width = 1
     frame_color = "#FFFFFF"
 
 

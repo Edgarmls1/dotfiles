@@ -86,7 +86,7 @@ packages = ["nautilus", "yazi"]
 
 [apps."media"]
 default = true
-packages = ["mpc", "mpd", "vlc", "mpvpaper", "cava", "pavucontrol", "qimgv", "spotify", "spicetify-cli"]
+packages = ["vlc", "vlc-plugins-all", "mpvpaper", "cava", "pavucontrol", "qimgv", "spotify", "spicetify-cli"]
 
 [apps."documents"]
 default = true
@@ -103,6 +103,9 @@ packages = ["opencode"]
 
 [apps."games"."steam"]
 packages = ["steam"]
+
+[apps."games"."gamemode"]
+packages = ["gamemode"]
 
 [apps."games"."hydra"]
 packages = ["hydra-launcher-bin"]

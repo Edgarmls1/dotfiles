@@ -109,7 +109,7 @@
   "icon_theme": "Monospace Icon Theme - Dark",
   "ui_font_size": 16.0,
   "buffer_font_size": 12.0,
-  "theme": "Min Dark (Blurred)",
+  "theme": "Noir",
   "theme_overrides": {
     "Min Dark (Blurred)": {
       "border.variant": "#1a1a1a",

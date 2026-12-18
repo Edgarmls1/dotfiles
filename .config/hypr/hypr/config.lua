@@ -10,7 +10,7 @@ hl.config({
 		border_size = 2,
 
 		col = {
-			active_border   = "rgba(ffffffff)",
+			active_border   = "rgba(bfb4baff)",
 			inactive_border = "rgba(595959aa)",
 		},
 
@@ -51,7 +51,7 @@ hl.config({
 
 	dwindle = {
 		preserve_split = true,
-	       force_split    = 2,
+	    force_split    = 2,
 	},
 
 	master = {
@@ -63,6 +63,10 @@ hl.config({
 		disable_hyprland_logo   = true,
 	},
 })
+
+hl.curve( "bezier", { type = "bezier", points = { {0.5, 0.9}, {0.1, 1.1} } } )
+hl.animation({ leaf = "windows",      enabled = true, speed = 5, bezier = "bezier", style = "popin" })
+hl.animation({ leaf = "workspaces",   enabled = true, speed = 5, bezier = "bezier", style = "slidefade" })
 
 -------------
 --- INPUT ---

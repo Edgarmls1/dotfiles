@@ -41,6 +41,9 @@ extract = [
 extract_rar = [
 	{ run = 'unrar x %s' }
 ]
+exec = [
+    { run = './%s', orphan = true }
+]
 play = [
 	{ run = 'vlc %s', orphan = true }
 ]
@@ -61,6 +64,7 @@ wine = [
 rules = [
 	{ mime = "text/{.json,.jsonc,*}", use = "edit" },
 	{ url = "*.pdf", use = "pdf" },
+	{ url = "*.AppImage", use = "exec" },
 	{ url = "*.exe", use = "wine" },
 	{ url = "*.ipynb", use = "jupyter" },
 	{ url = "*.rar", use = "extract_rar" },
