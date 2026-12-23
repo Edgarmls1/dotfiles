@@ -32,24 +32,24 @@ case $1 in
         j4-dmenu-desktop --dmenu="bemenu ${BEMENU_OPTS[*]@Q}"
         ;;
     sys)
-        case "$(printf '%s\n' shutdown reboot logout lock | menu)" in
+        case "$(printf '%s\n' shutdown reboot logout lock suspend | menu)" in
             shutdown) shutdown now ;;
             reboot)   shutdown -r now ;;
             logout)   loginctl terminate-user "$USER" ;;
             lock)     hyprlock ;;
+            suspend)  hyprlock & sleep 1; systemctl suspend ;;
             *)        exit 1 ;;
         esac
         ;;
     wall)
         paper=$(find "$WALL_DIR" -maxdepth 1 -type f -printf '%f\n' | sort | menu)
         [ -z "$paper" ] && exit 1
-        pkill mpvpaper
+        killall mpvpaper 2> /dev/null
         if [[ $paper == *.mp4 ]]; then
             echo "$WALL_DIR/$paper" > "$STATE"
             sed -i -E "s|wallpapers/.*|wallpapers/blank.png|g" "$WALL_CONF"
             pkill hyprpaper
-            setsid hyprpaper >/dev/null 2>&1 &
-            setsid mpvpaper -o "no-audio loop" ALL "$WALL_DIR/$paper" >/dev/null 2>&1 &
+            setsid -f mpvpaper -o "no-audio loop panscan=1.0" ALL "$WALL_DIR/$paper" >/dev/null 2>&1 &
         else
             rm -f "$STATE"
             sed -i -E "s|wallpapers/.*|wallpapers/$paper|g" "$WALL_CONF"

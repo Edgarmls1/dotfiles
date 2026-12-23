@@ -56,7 +56,7 @@
         "interval": 3,
         "signal": 8,
         "tooltip": false,
-        "on-click": "kitty gazelle"
+        "on-click": "wezterm -e gazelle"
     },
 
     "custom/bt": {
@@ -64,7 +64,7 @@
         "interval": 3,
         "signal": 8,
         "tooltip": false,
-        "on-click": "kitty bluetui"
+        "on-click": "wezterm -e bluetui"
     },
 
     "custom/res": {
@@ -73,7 +73,7 @@
         "signal": 8,
         "tooltip": false,
         "on-click": "bash ~/dotfiles/scripts/bar.sh resmode",
-        "on-click-right": "kitty btop"
+        "on-click-right": "wezterm -e btop"
     },
 
     "custom/expand": {

@@ -35,7 +35,7 @@ zmodload zsh/datetime
 
 export EDITOR="nvim"
 
-export PATH=$PATH:/home/edgar/.spicetify:/home/edgar/.local/bin:/home/edgar/.config/emacs/bin
+export PATH=$PATH:/home/edgar/.spicetify:/home/edgar/.local/bin:/home/edgar/pyenv/bin
 export FZF_DEFAULT_OPTS="--style minimal --color 16 --layout=reverse --height 30% --preview='bat -p --color=always {}'"
 export FZF_CTRL_R_OPTS="--style minimal --color 16 --info inline --no-sort --no-preview" # separate opts for history widget
 
@@ -134,10 +134,10 @@ update-dev="cd ~/dev/ ; git add . ; git commit -m 'projects update' ; git push ;
 pull-notes="cd ~/notes/ ; git pull" \
 pull-dev="cd ~/dev/ ; git pull"
 
-# if [[ -o interactive ]] && [[ -z "$TMUX" ]]; then
-#     tmux kill-session -t main
-#     tmux new-session -A -s main
-# fi
+if [[ -o interactive ]] && [[ -z "$TMUX" ]]; then
+    tmux kill-session -t main
+    tmux new-session -A -s main
+fi
 
 chpwd_functions+=(super)
 
