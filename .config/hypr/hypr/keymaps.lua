@@ -25,6 +25,8 @@ hl.bind(super .. " + Escape",    exec(os.getenv("HOME") .. "/dotfiles/scripts/me
 hl.bind(super .. " + W",         exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh wall"))
 hl.bind(super .. " + P",         exec(os.getenv("HOME") .. "/dotfiles/scripts/menu.sh dev"))
 
+hl.bind(super .. " + SHIFT + A", function() hl.plugin.overview.toggle("ALL") end)
+
 hl.bind(super .. " + SHIFT + PERIOD", exec(os.getenv("HOME") .. "/dotfiles/scripts/music-monitor.sh next"))
 hl.bind(super .. " + SHIFT + COMMA",  exec(os.getenv("HOME") .. "/dotfiles/scripts/music-monitor.sh prev"))
 hl.bind(super .. " + SHIFT + SPACE",  exec(os.getenv("HOME") .. "/dotfiles/scripts/music-monitor.sh play"))

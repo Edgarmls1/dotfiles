@@ -7,7 +7,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("hyprpm reload")
-	hl.exec_cmd("mpvpaper -o 'no-audio loop panscan=1.0' ALL ~/dotfiles/wallpapers/centipede.mp4")
+	hl.exec_cmd("hyprctl plugin load ~/dotfiles/.config/hypr/hypr/plugins/overview/Hyprspace.so")
+	hl.exec_cmd("mpvpaper -o 'no-audio loop panscan=1.0' ALL ~/dotfiles/wallpapers/gengar.mp4")
 
 	hl.exec_cmd(os.getenv("HOME") .. "/dotfiles/scripts/music-monitor.sh")
 

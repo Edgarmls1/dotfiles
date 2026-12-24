@@ -9,3 +9,16 @@ smw.setup({
     enable_wrapping              = true,
     link_monitors                = false,
 })
+
+hl.config({
+    plugin = {
+        overview = {
+            panelColor                = "#1e1e2e",
+            panelBorderColor          = "#bfb4ba",
+            workspaceActiveBackground = "rgba(49, 50, 68, 0.8)",
+            workspaceActiveBorder     = "#bfb4ba",
+            onBottom                  = false,
+            autoDrag                  = true,
+        }
+    }
+})

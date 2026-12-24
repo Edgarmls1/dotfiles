@@ -23,11 +23,9 @@ end
  
 ensure_mason_packages({
 	"gopls",
-    "jdtls",
 	"pyright",
 	"clangd",
 	"css-lsp",
-    "luacheck",
 	"html-lsp",
 	"bash-language-server",
 	"typescript-language-server",
